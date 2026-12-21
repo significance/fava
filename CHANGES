@@ -13,6 +13,8 @@ stylesheet and chart palette.
 The optional guided tours example in `contrib/guided_tours` introduces
 El Tempo Xe Danaro Fresco Painting Ltd, a fictional studio. Explore its
 reports in a separate read-only ledger. Long lines now wrap in the editor.
+Two typing lessons replay 2027 and follow a gift of fictional Etruscan
+Thalers in 2028. Pause at any card to inspect its reports.
 
 A Danish and a Hungarian translation were added. Aligning amounts in the editor
 now uses the parse tree, which handles arithmetic expressions correctly.

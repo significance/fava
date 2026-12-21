@@ -1,0 +1,65 @@
+[
+  {
+    "title": "6 January: a knock at the door",
+    "text": "It is Epiphany, the day for gifts, and Contessa Etherina Gweidenigo has come to see the frescoes. The 2027 books are closed, so whatever she brings belongs to 2028. Last year’s profit and tax do not move.",
+    "note": "",
+    "figures": "Bank £22,165 · 2028 income £0",
+    "start": "; ===== Epiphany 2028: an imagined gift. The coin and its prices are made up. ====="
+  },
+  {
+    "title": "The Etruscan Thaler",
+    "text": "She is giving Etruscan Thalers, ticker ETH: a coin of great antiquity and no paperwork. They are not pounds, so they cannot go in the bank. We open a strongbox for them, and two income accounts: gifts, and any gain when we sell.",
+    "note": "",
+    "figures": "Bank £22,165 · 2028 income £0",
+    "start": "2028-01-06 commodity ETH"
+  },
+  {
+    "title": "The gift arrives",
+    "text": "Three thalers, worth £2,000 each today, so £6,000 of income. The curly brackets hold the cost: what each was worth the day we got it. We leave the income line blank and Beancount fills in the other side. No cash came in, so the bank does not move.",
+    "note": "Dr Strongbox 6,000 / Cr Donations 6,000",
+    "figures": "Bank £22,165 · 2028 income £6,000 · 3 ETH · Cost £6,000",
+    "start": "2028-01-06 * \"Contessa Etherina Gweidenigo\" \"Gift of 3 Etruscan Thalers to the fresco cause\" #donation"
+  },
+  {
+    "title": "Cost is not price",
+    "text": "Cost is fixed for good. Price changes every day, so it gets a line of its own. Today they are the same, so there is no gain and no loss.",
+    "note": "A price line is not a journal entry",
+    "figures": "Bank £22,165 · 2028 income £6,000 · 3 ETH · Cost £6,000 · Market value £6,000 · Unrealised £0",
+    "start": "2028-01-06 price ETH 2000 GBP"
+  },
+  {
+    "title": "31 January: the market sulks",
+    "text": "Someone points out that the Etruscans never minted thalers, and the price falls to £1,700. On paper we are down £900, but we have sold nothing, so this simple book posts no entry. A real company might have to write the value down; ask its accountant.",
+    "note": "No journal entry",
+    "figures": "Bank £22,165 · 2028 income £6,000 · 3 ETH · Cost £6,000 · Market value £5,100 · Unrealised £-900",
+    "start": "2028-01-31 price ETH 1700 GBP"
+  },
+  {
+    "title": "25 March: we sell one",
+    "text": "Nobody minds after all. The thaler recovers to £2,400 on Venice’s traditional birthday, and lapis lazuli is expensive, so we sell one. It cost £2,000 and fetched £2,400. That £400 is now a realised gain, so it counts as income.",
+    "note": "Dr Bank 2,400 / Cr Strongbox 2,000, Cr Gains 400",
+    "figures": "Bank £24,565 · 2028 income £6,400 · 2 ETH · Cost £4,000 · Market value £4,800 · Unrealised £800",
+    "start": "2028-03-25 * \"Money-changer on the Rialto\" \"Sell 1 Etruscan Thaler at 2400 GBP\" #donation"
+  },
+  {
+    "title": "1 June: the 2027 accounts go in",
+    "text": "Turnover £67,100, profit for the year £16,818. The deadline is 30 September, and here we are at the Doge’s counter on 1 June. The clerk looks for something to complain about, finds nothing, and stamps it: ON TIME. Filing moves no money, so it is an event, not an entry.",
+    "note": "No journal entry, just quiet satisfaction",
+    "figures": "Bank £24,565 · 2028 income £6,400 · 2 ETH · Cost £4,000 · Market value £4,800 · Unrealised £800",
+    "start": "2028-06-01 event \"filing\" \"2027 accounts filed on time with the Doge\""
+  },
+  {
+    "title": "30 June: the Doge is paid",
+    "text": "We pay the £3,382 of tax we set aside in December. It was already an expense in 2027, so this year’s income does not move. The cash goes out, and the debt goes to nothing.",
+    "note": "Dr Corporation tax owed 3,382 / Cr Bank 3,382",
+    "figures": "Bank £21,183 · 2028 income £6,400 · 2 ETH · Cost £4,000 · Market value £4,800 · Unrealised £800",
+    "start": "2028-06-30 * \"Doge of Venice Revenue Service\" \"Corporation tax for 2027, paid in full\""
+  },
+  {
+    "title": "15 July: the Doge’s party",
+    "text": "For the feast of the Redentore, the Doge throws open his palace to every taxpayer in Venice. There are fireworks over the lagoon and a toast to double entry. The Contessa dances with the money-changer. Conte Vanesio comes too, and nobody mentions the £3,000. Luca and Leo stay until dawn, admiring the ceilings.",
+    "note": "The Doge is paying, so there is no journal entry",
+    "figures": "Bank £21,183 · 2028 income £6,400 · 2 ETH · Cost £4,000 · Market value £4,800 · Unrealised £800",
+    "start": "2028-07-15 event \"party\" \"The Doge toasts the taxpayers of Venice\""
+  }
+]

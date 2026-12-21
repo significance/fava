@@ -192,3 +192,13 @@ Choose **Pause** to keep a card on screen or **Hide** to pause and make room for
 exploring. **Show** restores the card without starting playback. **Resume**
 returns to the current stop. **Close** returns to the page you started from.
 Practice reports use a separate read-only ledger.
+
+**Replay 2027** shows how each job affects cash and profit. **The Contessa’s
+thalers** follows a gift of three fictional Etruscan Thalers (ETH). After the
+studio sells one, pause and open Holdings. The two remaining coins cost £4,000
+and are worth £4,800. The £800 difference is unrealised. The sale earned a
+separate £400 realised gain.
+
+Reports show the complete entries for the current card, even midway through
+typing. The tour never saves those entries to your file. With reduced motion
+enabled, use **Next** to advance.

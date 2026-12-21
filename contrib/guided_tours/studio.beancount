@@ -35,6 +35,7 @@ option "operating_currency" "GBP"
 ; Lesson: 1 January: opening position
 ; We bring forward £4,500 at bank, an £8,000 trade debtor and a £3,135 corporation tax creditor. Net assets are £9,365: share capital £2,000 and retained earnings £7,365. New accounts are opened for the year.
 ; Bank £4,500 · Profit so far £0
+; Opening checks carry forward the previous closing balances.
 2027-01-01 open Assets:Receivables:San-Rocco GBP
 2027-01-01 open Assets:Receivables:Miracoli GBP
 2027-01-01 open Assets:Receivables:Vanesio GBP
@@ -46,6 +47,7 @@ option "operating_currency" "GBP"
 ; Lesson: 4 January: the Biblioteca pays
 ; The debtor brought forward settles in full. The income was recognised in December 2026, so 2027 profit does not move. One asset simply becomes another.
 ; Bank £12,500 · Profit so far £0
+; Dr Bank 8,000 / Cr Receivables 8,000
 2027-01-04 * "Biblioteca Marciana" "Balance of invoice RC-004" #library ^rc004
   Assets:Bank                      8000 GBP
   Assets:Receivables:Library      -8000 GBP
@@ -53,6 +55,7 @@ option "operating_currency" "GBP"
 ; Lesson: First quarter: San Rocco
 ; 280 hours at the new rate of £55. The £5,400 deposit is held as a liability until completion on 19 March, when turnover of £15,400 is recognised. Direct costs and overheads come to £10,400.
 ; Bank £17,500 · Profit so far £5,000
+; Dr Deposits 5,400, Dr Receivables 10,000 / Cr Turnover 15,400
 2027-01-08 * "Scuola Grande di San Rocco" "Deposit on fresco commission" #sanrocco
   Assets:Bank                      5400 GBP
   Liabilities:Customer-Deposits   -5400 GBP
@@ -85,6 +88,7 @@ option "operating_currency" "GBP"
 ; Lesson: 1 April: new scaffolding
 ; £3,600, with an expected life of three years. It will earn income beyond this year, so it is capitalised rather than expensed. Cash falls, but profit does not.
 ; Bank £13,900 · Profit so far £5,000
+; Dr Equipment 3,600 / Cr Bank 3,600
 2027-04-01 * "Arsenale joiners" "Scaffolding, three-year life"
   Assets:Equipment:Cost            3600 GBP
   Assets:Bank                     -3600 GBP
@@ -92,6 +96,7 @@ option "operating_currency" "GBP"
 ; Lesson: Second quarter: the Miracoli
 ; 340 hours, so turnover of £18,700. The client pays within a week of completion. This is the tidiest quarter of the year, contributing £7,750.
 ; Bank £21,650 · Profit so far £12,750
+; Dr Deposits 6,700, Dr Receivables 12,000 / Cr Turnover 18,700
 2027-04-02 * "Santa Maria dei Miracoli" "Deposit on fresco commission" #miracoli
   Assets:Bank                      6700 GBP
   Liabilities:Customer-Deposits   -6700 GBP
@@ -124,6 +129,7 @@ option "operating_currency" "GBP"
 ; Lesson: Third quarter: Conte Vanesio
 ; We invoice £12,100, but the Count pays only £6,000 of the £9,000 balance. He says the portrait makes him look short. The disputed £3,000 stays in receivables while we chase it.
 ; Bank £21,000 · Profit so far £15,100
+; Dr Bank 6,000 / Cr Receivables 6,000. Still owed: 3,000
 2027-07-02 * "Conte Vanesio" "Deposit on fresco commission" #vanesio
   Assets:Bank                      3100 GBP
   Liabilities:Customer-Deposits   -3100 GBP
@@ -156,6 +162,7 @@ option "operating_currency" "GBP"
 ; Lesson: 1 October: the Doge is paid
 ; The studio pays the previous year’s estimated tax. This clears a liability without reducing this year’s profit.
 ; Bank £17,865 · Profit so far £15,100
+; Dr Corporation tax creditor 3,135 / Cr Bank 3,135
 2027-10-01 * "Doge of Venice Revenue Service" "Corporation tax for 2026 paid"
   Liabilities:Corporation-Tax      3135 GBP
   Assets:Bank                     -3135 GBP
@@ -163,6 +170,7 @@ option "operating_currency" "GBP"
 ; Lesson: Fourth quarter: Ca' Dario returns
 ; A repeat client and the largest job so far: 380 hours, turnover of £20,900, paid in full by 17 December. The quarter contributes £9,300. This lesson groups the whole job together, including the final December payroll.
 ; Bank £27,165 · Profit so far £24,400
+; Dr Deposits 8,900, Dr Receivables 12,000 / Cr Turnover 20,900
 2027-10-04 * "Ca' Dario" "Deposit on fresco commission" #palazzo
   Assets:Bank                      8900 GBP
   Liabilities:Customer-Deposits   -8900 GBP
@@ -195,6 +203,7 @@ option "operating_currency" "GBP"
 ; Lesson: 15 December: a bad debt
 ; Conte Vanesio has left for Ravenna with no forwarding address. The £3,000 is judged irrecoverable and written off. Turnover stays as invoiced; the loss is shown as its own expense.
 ; Bank £27,165 · Profit so far £21,400
+; Dr Bad debts 3,000 / Cr Receivables 3,000
 2027-12-15 * "Conte Vanesio" "Disputed balance of invoice RC-007 written off" #vanesio ^rc007
   Expenses:Bad-Debts               3000 GBP
   Assets:Receivables:Vanesio      -3000 GBP
@@ -202,6 +211,7 @@ option "operating_currency" "GBP"
 ; Lesson: 20 December: cut-off
 ; The Scuola di San Marco pays £5,000 towards a 2028 fresco. No work has been done, so none of it is 2027 turnover. It is carried forward as a liability.
 ; Bank £32,165 · Profit so far £21,400
+; Dr Bank 5,000 / Cr Customer deposits 5,000
 2027-12-20 * "Scuola di San Marco" "Deposit on 2028 fresco commission" #sanmarco
   Assets:Bank                      5000 GBP
   Liabilities:Customer-Deposits   -5000 GBP
@@ -209,6 +219,7 @@ option "operating_currency" "GBP"
 ; Lesson: 31 December: depreciation and tax
 ; Depreciation of £1,200 reduces pre-tax profit to £20,200. This example assumes a full £3,600 equipment allowance in place of depreciation. Taxable profit is £17,800, with an illustrative tax charge of £3,382 at 19%.
 ; Bank £32,165 · Profit so far £16,818
+; Dr Depreciation 1,200 / Cr Equipment 1,200. Dr Tax charge 3,382 / Cr Doge 3,382
 2027-12-31 * "Depreciation" "Scaffolding: 3600 GBP over three years, full year charged"
   Expenses:Depreciation            1200 GBP
   Assets:Equipment:Depreciation   -1200 GBP
@@ -221,6 +232,7 @@ option "operating_currency" "GBP"
 ; Lesson: 31 December: dividends
 ; £5,000 each, £10,000 in total. Distributable profits are £24,183, so it is covered. We leave enough cash for the £3,382 tax and the £5,000 deposit. The closing checks are added last.
 ; Bank £22,165 · Profit so far £16,818
+; Dr Dividends 10,000 / Cr Bank 10,000
 2027-12-31 * "Luca and Leo" "Equal dividends declared and paid"
   Equity:Dividends:Luca            5000 GBP
   Equity:Dividends:Leo             5000 GBP

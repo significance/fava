@@ -220,6 +220,92 @@ function place(box, spot, target) {
   box.style.right = box.style.bottom = "auto";
 }
 
+const fireworks = (parent) => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return { stop() {}, end() {} };
+  }
+  const c = document.createElement("canvas"),
+    g = c.getContext("2d"),
+    inks = [
+      "--warning",
+      "--button-background",
+      "--link-color",
+      "--text-color",
+    ].map((key) => getComputedStyle(parent).getPropertyValue(key).trim());
+  c.id = "fava-eth-sky";
+  c.style.cssText =
+    "position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none";
+  c.width = innerWidth;
+  c.height = innerHeight;
+  parent.prepend(c);
+  let sparks = [],
+    launching = true,
+    live = true,
+    next = 0,
+    last = performance.now();
+  const burst = () => {
+    const x = c.width * (0.18 + Math.random() * 0.7),
+      y = c.height * (0.12 + Math.random() * 0.38),
+      ink = inks[Math.floor(Math.random() * inks.length)],
+      v = 110 + Math.random() * 90;
+    for (let i = 0; i < 64; i++) {
+      const a = (i / 64) * Math.PI * 2,
+        k = v * (i % 2 ? 1 : 0.55);
+      sparks.push({
+        x,
+        y,
+        vx: Math.cos(a) * k,
+        vy: Math.sin(a) * k,
+        life: 1,
+        ink,
+      });
+    }
+  };
+  const frame = (now) => {
+    if (!live) {
+      return;
+    }
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    if (launching && now > next) {
+      burst();
+      next = now + 450 + Math.random() * 500;
+    }
+    g.clearRect(0, 0, c.width, c.height);
+    sparks = sparks.filter((p) => {
+      p.life -= dt / 1.9;
+      return p.life > 0;
+    });
+    for (const p of sparks) {
+      p.vx *= 1 - dt;
+      p.vy = p.vy * (1 - dt) + 60 * dt;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      g.globalAlpha = Math.min(1, p.life * 1.6);
+      g.fillStyle = p.ink;
+      g.beginPath();
+      g.arc(p.x, p.y, 1 + 2.4 * p.life, 0, 7);
+      g.fill();
+    }
+    if (!launching && !sparks.length) {
+      live = false;
+      c.remove();
+      return;
+    }
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+  return {
+    stop() {
+      launching = false;
+    },
+    end() {
+      live = false;
+      c.remove();
+    },
+  };
+};
+
 function play(name, createSteps) {
   const dialog = element("dialog");
   dialog.className = "studio-tour";
@@ -233,6 +319,7 @@ function play(name, createSteps) {
   spot.hidden = true;
   const box = element("section");
   box.setAttribute("aria-label", "Guided tour");
+  box.classList.toggle("typing", Boolean(steps[0].code));
   const label = element("small");
   const heading = element("h2");
   heading.setAttribute("aria-live", "polite");
@@ -249,9 +336,14 @@ function play(name, createSteps) {
     started = false,
     remaining = 0,
     target;
+  let sky;
+  let hidden = steps[0].code?.length ?? 0;
   const back = action("Back", () => show(index - 1));
   function setPaused(value, compact = false) {
     paused = value;
+    if (paused) {
+      sky?.end();
+    }
     pause.textContent = paused ? "Resume" : "Pause";
     hide.textContent = compact ? "Show" : "Hide";
     box.classList.toggle("compact", compact);
@@ -271,6 +363,7 @@ function play(name, createSteps) {
   });
   const next = action("Next", () => show(index + 1));
   const close = action("Close", () => dialog.close());
+  const restore = action("Put the editor back", () => dialog.close());
 
   function load() {
     const { path, stage } = steps[index];
@@ -278,6 +371,9 @@ function play(name, createSteps) {
       `${stage}/el-tempo-xe-danaro-fresco-painting-ltd/${path}`,
       import.meta.url,
     );
+    if (steps[index].code) {
+      url.searchParams.set("hidden", String(steps[index].code.length));
+    }
     target = null;
     if (frame.contentWindow.location.href !== url.href) {
       frame.contentWindow.location.replace(url);
@@ -288,12 +384,17 @@ function play(name, createSteps) {
     if (n < 0 || n >= steps.length) {
       return;
     }
+    sky?.end();
     index = n;
     started = true;
     setPaused(false);
     box.removeAttribute("style");
     spot.hidden = true;
     const step = steps[n];
+    hidden = reduced ? 0 : (step.code?.length ?? 0);
+    if (step.stage === "thalers-9" && !reduced) {
+      sky = fireworks(dialog);
+    }
     label.textContent = `${name} · ${n + 1} of ${steps.length}`;
     heading.textContent = step.title;
     body.textContent = step.text;
@@ -305,7 +406,7 @@ function play(name, createSteps) {
       back,
       pause,
       hide,
-      ...(n === steps.length - 1 ? [] : [next]),
+      ...(n === steps.length - 1 ? (step.code ? [restore] : []) : [next]),
       close,
     );
     remaining = 3000 + step.text.split(" ").length * 280;
@@ -319,6 +420,25 @@ function play(name, createSteps) {
     const doc = frame.contentDocument;
     if (!doc?.querySelector("aside")) {
       return;
+    }
+    if (step.code) {
+      if (
+        !doc.URL.includes(`/${step.stage}/`) ||
+        !doc.querySelector(".cm-editor")
+      ) {
+        return;
+      }
+      const win = frame.contentWindow;
+      hidden = Math.max(0, hidden - 18);
+      doc.dispatchEvent(
+        new win.CustomEvent("practice-reveal", { detail: hidden }),
+      );
+      if (hidden) {
+        return;
+      }
+      if (remaining <= 0) {
+        sky?.stop();
+      }
     }
     if (step.find) {
       if (!target?.isConnected) {
@@ -335,6 +455,7 @@ function play(name, createSteps) {
     }
   }, 100);
   dialog.onclose = () => {
+    sky?.end();
     clearInterval(timer);
     dialog.remove();
   };
@@ -351,10 +472,23 @@ function play(name, createSteps) {
   );
 }
 
-const tours = { reports: ["Tour the reports", reports] };
+const cards = await fetch(new URL("cards", import.meta.url)).then((response) =>
+  response.json(),
+);
+const tours = {
+  reports: ["Tour the reports", reports],
+  replay: ["Replay 2027", () => cards.replay],
+  thalers: ["The Contessa’s thalers", () => cards.thalers],
+};
 function launch(id) {
   const tour = tours[id];
   if (tour && !document.querySelector(".studio-tour")) {
+    if (cards[id]?.length === 0) {
+      window.alert(
+        "This lesson requires the original studio closing balances.",
+      );
+      return;
+    }
     play(...tour);
   }
 }

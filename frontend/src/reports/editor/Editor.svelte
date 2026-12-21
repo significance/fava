@@ -27,7 +27,9 @@
   const practice = document.documentElement.hasAttribute("data-practice");
   let changed = $state(false);
   const onDocChanges = () => {
-    changed = true;
+    if (!practice) {
+      changed = true;
+    }
   };
 
   let sha256sum = $state("");
@@ -88,9 +90,52 @@
         codemirror_beancount.replace_contents(editor.state, source.source),
       );
       sha256sum = source.sha256sum;
-      editor.focus();
+      if (!practice) {
+        editor.focus();
+      }
       changed = false;
     });
+  });
+
+  // The practice player can reveal a prefix of this snapshot. It cannot
+  // supply text or access the editable ledger's CodeMirror instance.
+  $effect(() => {
+    if (!practice) {
+      return;
+    }
+    const text = source.source;
+    const reveal = (hidden: number) => {
+      const end = Math.max(
+        0,
+        text.length - (Number.isSafeInteger(hidden) && hidden > 0 ? hidden : 0),
+      );
+      const from = editor.state.doc.length;
+      if (from !== end) {
+        editor.dispatch({
+          changes: {
+            from: Math.min(from, end),
+            to: from,
+            insert: text.slice(from, end),
+          },
+          selection: { anchor: end },
+          scrollIntoView: true,
+        });
+      }
+    };
+    const update = (event: Event) => {
+      if (
+        event instanceof CustomEvent &&
+        Number.isSafeInteger(event.detail) &&
+        event.detail >= 0
+      ) {
+        reveal(Number(event.detail));
+      }
+    };
+    reveal(Number(new URL(location.href).searchParams.get("hidden")) || 0);
+    document.addEventListener("practice-reveal", update);
+    return () => {
+      document.removeEventListener("practice-reveal", update);
+    };
   });
 
   $effect(() => {
