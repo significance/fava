@@ -24,6 +24,7 @@
 
   let file_path = $derived(source.file_path);
 
+  const practice = document.documentElement.hasAttribute("data-practice");
   let changed = $state(false);
   const onDocChanges = () => {
     changed = true;
@@ -59,20 +60,23 @@
   const editor = codemirror_beancount.init_beancount_editor(
     "",
     onDocChanges,
-    [
-      {
-        key: "Control-s",
-        mac: "Meta-s",
-        run: () => {
-          save(editor).catch(() => {
-            // save should catch all errors itself, see above
-          });
-          return true;
-        },
-      },
-    ],
+    practice
+      ? []
+      : [
+          {
+            key: "Control-s",
+            mac: "Meta-s",
+            run: () => {
+              save(editor).catch(() => {
+                // save should catch all errors itself, see above
+              });
+              return true;
+            },
+          },
+        ],
     $indent,
     $currency_column,
+    practice,
   );
 
   $effect(() => {
@@ -131,9 +135,11 @@
     return save(editor);
   }}
 >
-  <EditorMenu {file_path} {editor} {codemirror_beancount}>
-    <SaveButton {changed} {saving} />
-  </EditorMenu>
+  {#if !practice}
+    <EditorMenu {file_path} {editor} {codemirror_beancount}>
+      <SaveButton {changed} {saving} />
+    </EditorMenu>
+  {/if}
   <div {@attach attach_editor(editor)}></div>
 </form>
 

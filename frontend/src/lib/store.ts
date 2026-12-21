@@ -73,6 +73,8 @@ export function local_storage_synced_store<T>(
     throw new Error("INTERNAL: should be called without 'fava-' prefix.");
   }
   const full_key = `fava-${key}`;
+  // Practice windows inherit preferences but never publish their changes.
+  const practice = document.documentElement.hasAttribute("data-practice");
   if (local_storage_synced_stores.has(full_key)) {
     throw new Error(`INTERNAL: duplicate store with key '${key}'.`);
   }
@@ -111,13 +113,17 @@ export function local_storage_synced_store<T>(
 
   return {
     set: (val: T) => {
-      localStorage.setItem(full_key, JSON.stringify(val));
+      if (!practice) {
+        localStorage.setItem(full_key, JSON.stringify(val));
+      }
       store_set(val);
     },
     update: (updater) => {
       store_update((old_val) => {
         const val = updater(old_val);
-        localStorage.setItem(full_key, JSON.stringify(val));
+        if (!practice) {
+          localStorage.setItem(full_key, JSON.stringify(val));
+        }
         return val;
       });
     },

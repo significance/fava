@@ -10,6 +10,10 @@ with `--theme pacioli`, `--theme terminal`, `--theme shenzhen-2037`,
 the browser override. See the theme help for how to register a new scoped
 stylesheet and chart palette.
 
+The optional guided tours example in `contrib/guided_tours` introduces
+El Tempo Xe Danaro Fresco Painting Ltd, a fictional studio. Explore its
+reports in a separate read-only ledger. Long lines now wrap in the editor.
+
 A Danish and a Hungarian translation were added. Aligning amounts in the editor
 now uses the parse tree, which handles arithmetic expressions correctly.
 Metadata values keep their type (string, number, amount, date, boolean) when

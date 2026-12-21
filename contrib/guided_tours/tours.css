@@ -1,0 +1,129 @@
+.studio-tour {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  color: var(--text-color);
+  background: var(--background);
+  border: none;
+}
+.studio-tour iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.studio-tour .spotlight {
+  position: absolute;
+  pointer-events: none;
+  border: 3px solid var(--warning);
+  box-shadow: 0 0 0 150vmax rgb(0 0 0 / 35%);
+}
+.studio-tour section {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  box-sizing: border-box;
+  width: min(420px, 95vw);
+  max-height: 86vh;
+  padding: 18px 20px;
+  overflow: auto;
+  font: 15px / 1.5 var(--font-family);
+  font-variant-numeric: lining-nums tabular-nums;
+  background: var(--background);
+  border: 1px solid var(--border-darker);
+  border-top: 5px solid var(--warning);
+  box-shadow: 0 10px 34px rgb(0 0 0 / 26%);
+}
+.studio-tour h2 {
+  margin: 3px 0 9px;
+  font: bold 21px / 1.2 var(--font-family);
+  color: var(--link-color);
+}
+.studio-tour p {
+  margin: 0;
+}
+.studio-tour blockquote {
+  padding: 9px;
+  margin: 12px 0;
+  font-size: 14px;
+  background: var(--sidebar-background);
+  border: 0;
+}
+.studio-tour footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.studio-tour button {
+  padding: 6px 12px;
+  font: inherit;
+}
+.studio-tour button:where(:last-child) {
+  margin-left: auto;
+}
+.studio-tour section.compact {
+  width: auto;
+  padding: 6px;
+}
+.studio-tour .compact > :not(footer) {
+  display: none;
+}
+.studio-tour .compact footer {
+  margin: 0;
+}
+.studio-menu {
+  min-width: 0;
+  margin: 0 0 1rem;
+  border: 0;
+}
+.studio-menu summary {
+  padding: 0 1.5em 0 0;
+  background: transparent;
+}
+.studio-menu summary::before {
+  right: 0;
+  left: auto;
+}
+.studio-menu button {
+  display: block;
+  width: 100%;
+  font: inherit;
+  text-align: left;
+  white-space: normal;
+}
+aside .studio-menu {
+  padding: 0.5rem 1em 0;
+  border-top: 1px solid var(--sidebar-border);
+}
+aside .studio-menu summary,
+aside .studio-menu button {
+  padding-block: 0.25em;
+}
+.help-sidebar .studio-menu {
+  padding-top: 1rem;
+  border-top: 1px solid var(--sidebar-border);
+}
+.help-sidebar .studio-menu summary {
+  margin-bottom: 0.5rem;
+  font-size: 1.1429em;
+  font-weight: 500;
+  color: var(--heading-color);
+}
+@media (width <= 600px) {
+  .help .help-sidebar:has(.studio-menu) {
+    float: none;
+    padding-bottom: 1px;
+    margin-left: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .studio-tour .spotlight {
+    transition: all 0.4s ease;
+  }
+}

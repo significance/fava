@@ -7,7 +7,8 @@ use a file different from the main file to be opened by default, use the
 `default-file` option. If you have `insert-entry` options set, the cursor will
 by default jump to the (date-wise) latest one in the opened file.
 
-The editor supports auto-completion for various entities, e.g., account names,
+Long lines wrap to fit the editor without adding line breaks to the file. The
+editor supports auto-completion for various entities, e.g., account names,
 payees, and tags. Trailing whitespace is highlighted in red. The Tab key in the
 editor can be used for indentation - to escape this keyboard trap, press Escape
 and then Tab directly after it.
@@ -176,3 +177,18 @@ plugin "fava.plugins.link_documents"
 
 The entries that are currently shown in Fava, with filters applied, can be
 downloaded in Beancount format by clicking the ⬇ (Export) button in the sidebar.
+
+## Guided tours
+
+The optional guided tours example uses the fictional ledger of **El Tempo Xe
+Danaro Fresco Painting Ltd**. In a source checkout, follow the instructions in
+`contrib/guided_tours/README.md` to start the example.
+
+Open **Guided tours** below Help and choose **Tour the reports**. Follow an
+invoice from the Income Statement to the Journal to see why recorded sales can
+exceed the cash received.
+
+Choose **Pause** to keep a card on screen or **Hide** to pause and make room for
+exploring. **Show** restores the card without starting playback. **Resume**
+returns to the current stop. **Close** returns to the page you started from.
+Practice reports use a separate read-only ledger.

@@ -109,3 +109,21 @@ test("localStorage-synced stores", () => {
     local_storage_synced_store("test-store", string, () => "value");
   });
 });
+
+test("practice stores inherit preferences without writing them", () => {
+  const root = document.documentElement;
+  root.setAttribute("data-practice", "");
+  const store = local_storage_synced_store("practice", string, () => "");
+  root.removeAttribute("data-practice");
+  localStorage.setItem(store.key, JSON.stringify("original"));
+  const seen: string[] = [];
+  const unsubscribe = store.subscribe((v) => {
+    seen.push(v);
+  });
+  store.set("changed");
+  store.update((v) => `${v} again`);
+  unsubscribe();
+  deepEqual(seen, ["original", "changed", "changed again"]);
+  equal(localStorage.getItem(store.key), JSON.stringify("original"));
+  localStorage.removeItem(store.key);
+});

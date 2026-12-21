@@ -34,14 +34,17 @@ export function init_beancount_editor(
   commands: KeyBinding[],
   $indent: number,
   $currency_column: number,
+  readOnly = false,
 ): EditorView {
   return new EditorView({
     doc: value,
     extensions: [
       beancount_language_support,
+      EditorView.lineWrapping,
       indentUnit.of(" ".repeat($indent)),
       ...($currency_column ? [ruler_plugin($currency_column - 1)] : []),
       keymap.of(commands),
+      EditorState.readOnly.of(readOnly),
       EditorView.updateListener.of((update) => {
         if (update.docChanged) {
           onDocChanges(update.state);

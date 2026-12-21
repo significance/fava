@@ -2,7 +2,7 @@
 {% if not partial %}
 <!doctype html>
 {% set data = get_ledger_data() %}
-<html data-theme="{{ data.theme }}">
+<html data-theme="{{ data.theme }}"{% if config.PRACTICE %} data-practice{% endif %}>
   <head>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="shortcut icon" href="{{ static_url('favicon.ico') }}">
@@ -18,6 +18,7 @@
     <link rel="stylesheet" href="{{ static_url('app.css') }}">
     <title>{{ page_title or "" }} - {{ ledger.options.title }}</title>
     <script type="module" src="{{ static_url('app.js') }}"></script>
+    {%- if config.TOURS %}<link rel="stylesheet" href="{{ url_for('tour_styles') }}"><script type="module" src="{{ url_for('tour_module') }}"></script>{% endif %}
   </head>
   <body>
     <!-- <header> and <aside> get inserted here -->
